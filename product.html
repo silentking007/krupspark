@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products Grid || Aigence || AI & Tech Solutions HTML Template</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/vendors/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendors/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="assets/vendors/aigence-icons/style.css" />
+    <link rel="stylesheet" href="assets/vendors/animate/animate.min.css" />
+
+    <style>
+        :root {
+            --aigence-font: "Plus Jakarta Sans", sans-serif;
+            --aigence-base: #D032AF;
+            --aigence-primary: #3E5DFF;
+            --aigence-text: #959CB2;
+            --aigence-black: #0D1A42;
+            --aigence-white: #FFFFFF;
+            --aigence-white2: #F1F3FF;
+            --aigence-border-color: #E6EAFF;
+            --aigence-gray: #8995B9;
+        }
+
+        body {
+            font-family: var(--aigence-font);
+            color: var(--aigence-text);
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        a { text-decoration: none; transition: all 400ms ease; }
+        
+        /* Product Page Spacing */
+        .product-page {
+            padding-top: 120px;
+            padding-bottom: 120px;
+            background-color: var(--aigence-white);
+        }
+
+        /* Product Card Styling */
+        .product__item {
+            padding: 1px;
+            position: relative;
+            border-radius: 10px;
+            transition: all 500ms ease;
+            margin-bottom: 30px; /* Added spacing */
+        }
+
+        .product__item::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: inherit;
+            border: 1px solid var(--aigence-border-color);
+            transition: all 500ms ease;
+            pointer-events: none;
+        }
+
+        .product__item::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0;
+            border-radius: inherit;
+            background: linear-gradient(270deg, #3F5CFE 0%, #D930AA 100%);
+            transition: all 500ms ease;
+            pointer-events: none;
+        }
+
+        .product__item:hover {
+            box-shadow: 0px 8px 30px 0px rgba(0, 0, 0, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .product__item:hover::before { opacity: 0; }
+        .product__item:hover::after { opacity: 1; }
+
+        .product__item__inner {
+            position: relative;
+            z-index: 1;
+            border-radius: inherit;
+            background-color: var(--aigence-white);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* Image Area */
+        .product__item__image {
+            padding: 20px;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+            background: var(--aigence-white2);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .product__item__image img {
+            max-width: 100%;
+            height: auto;
+            transition: all 500ms ease;
+        }
+
+        .product__item:hover .product__item__image img {
+            transform: scale(1.05);
+        }
+
+        /* Button Group (Icons) */
+        .product__item__btn-group {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .product__item__btn-group a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 35px;
+            height: 35px;
+            background-color: var(--aigence-white);
+            font-size: 14px;
+            color: var(--aigence-black);
+            border-radius: 50%;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 400ms ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .product__item:hover .product__item__btn-group a {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        /* Staggered animation for buttons */
+        .product__item:hover .product__item__btn-group a:nth-child(1) { transition-delay: 0ms; }
+        .product__item:hover .product__item__btn-group a:nth-child(2) { transition-delay: 50ms; }
+        .product__item:hover .product__item__btn-group a:nth-child(3) { transition-delay: 100ms; }
+
+        .product__item__btn-group a:hover {
+            color: var(--aigence-white);
+            background-color: var(--aigence-base);
+        }
+
+        /* Content Area */
+        .product__item__content {
+            padding: 20px 25px 30px;
+            text-align: center;
+        }
+
+        .product__item__title {
+            margin-bottom: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--aigence-black);
+        }
+
+        .product__item__title a { color: inherit; }
+        .product__item__title a:hover { color: var(--aigence-base); }
+
+        .product__item__price {
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--aigence-black);
+        }
+
+        .product__item__price span:first-child { color: var(--aigence-base); margin-right: 5px; }
+        .product__item__price__old { text-decoration: line-through; opacity: 0.6; font-weight: 500; }
+
+        /* Ratings */
+        .aigence-ratings {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+            color: #FFB400;
+            font-size: 12px;
+        }
+
+        /* Add to Cart Button */
+        .aigence-btn-two {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 25px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--aigence-black);
+            background-color: var(--aigence-white2);
+            border-radius: 30px;
+            transition: all 500ms ease;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .aigence-btn-two::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, #3E5DFF 0%, #D930AA 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: all 500ms ease;
+        }
+
+        .aigence-btn-two:hover { color: var(--aigence-white); }
+        .aigence-btn-two:hover::after { opacity: 1; }
+
+        /* Top Info Bar */
+        .product__info-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 15px;
+            background: var(--aigence-white2);
+            border-radius: 10px;
+        }
+
+        /* Page Header Fix */
+        .page-header {
+            position: relative;
+            padding: 150px 0 100px;
+            background-color: var(--aigence-black);
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+        .page-header__title {
+            color: white;
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        .aigence-breadcrumb {
+            display: inline-flex;
+            padding: 8px 20px;
+            background: linear-gradient(90deg, #D033AE 0%, #425CFE 100%);
+            border-radius: 50px;
+            list-style: none;
+            margin: 0;
+        }
+        .aigence-breadcrumb li { color: white; font-weight: 600; font-size: 14px; }
+        .aigence-breadcrumb li a { color: white; margin-right: 5px; }
+        .aigence-breadcrumb li + li::before { content: "/"; margin-right: 5px; }
+
+        /* Footer Fixes */
+        .main-footer { background-color: var(--aigence-black); color: #fff; padding-top: 80px; }
+        .footer-widget__title { color: white; font-size: 20px; margin-bottom: 25px; font-weight: 700; }
+        .footer-widget__links li a { color: var(--aigence-gray); }
+        .footer-widget__links li a:hover { color: var(--aigence-base); }
+    </style>
+</head>
+
+<body class="custom-cursor">
+
+    <div class="custom-cursor__cursor"></div>
+    <div class="custom-cursor__cursor-two"></div>
+
+    <div class="page-wrapper">
+        <header class="header">
+            <nav class="main-header sticky-header sticky-header--normal">
+                <div class="main-header__container container">
+                    <div class="main-header__inner">
+                        <div class="main-header__logo logo-retina">
+                            <a href="index.html">
+                                <img src="assets/images/logo-light.png" alt="Aigence HTML" width="150">
+                            </a>
+                        </div>
+                        <div class="main-header__right">
+                             </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(assets/images/backgrounds/page-header-bg.jpg);"></div>
+            <div class="container">
+                <div class="page-header__content">
+                    <h2 class="page-header__title">products grid</h2>
+                    <ul class="aigence-breadcrumb list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><span>Our Shop</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-page section-space">
+            <div class="container">
+                <div class="row gutter-y-30 justify-content-center">
+                    <div class="col-lg-12">
+                        <div class="product__info-top">
+                            <div class="product__showing-text-box">
+                                <p class="product__showing-text">Showing 1–9 of 12 Results</p>
+                            </div>
+                            <div class="product__showing-sort">
+                                <select class="selectpicker" aria-label="Sort by popular">
+                                    <option selected>Short By Popular</option>
+                                    <option value="1">Sort by view</option>
+                                    <option value="2">Sort by price</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row gutter-y-30">
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="product__item wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='000ms'>
+                                    <div class="product__item__inner">
+                                        <div class="product__item__image">
+                                            <img src="assets/images/products/product-1-1.png" alt="Boss Chair">
+                                            <div class="product__item__btn-group">
+                                                <a href="cart.html"><i class="icon-heart"></i></a>
+                                                <a href="product-details.html"><i class="icon-eye"></i></a>
+                                                <a href="checkout.html"><i class="icon-loop"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="product__item__content">
+                                            <h4 class="product__item__title"><a href="product-details.html">Boss Chair</a></h4>
+                                            <p class="product__item__price">
+                                                <span>$80.00</span>
+                                                <span class="product__item__price__old">$82.00</span>
+                                            </p>
+                                            <div class="aigence-ratings">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <a href="cart.html" class="aigence-btn-two">
+                                                <span>Add to Cart</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="product__item wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='100ms'>
+                                    <div class="product__item__inner">
+                                        <div class="product__item__image">
+                                            <img src="assets/images/products/product-1-2.png" alt="Smart Chair">
+                                            <div class="product__item__btn-group">
+                                                <a href="cart.html"><i class="icon-heart"></i></a>
+                                                <a href="product-details.html"><i class="icon-eye"></i></a>
+                                                <a href="checkout.html"><i class="icon-loop"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="product__item__content">
+                                            <h4 class="product__item__title"><a href="product-details.html">Smart Chair</a></h4>
+                                            <p class="product__item__price">
+                                                <span>$75.00</span>
+                                                <span class="product__item__price__old">$78.00</span>
+                                            </p>
+                                            <div class="aigence-ratings">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <a href="cart.html" class="aigence-btn-two">
+                                                <span>Add to Cart</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="product__item wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='200ms'>
+                                    <div class="product__item__inner">
+                                        <div class="product__item__image">
+                                            <img src="assets/images/products/product-1-3.png" alt="Office Chair">
+                                            <div class="product__item__btn-group">
+                                                <a href="cart.html"><i class="icon-heart"></i></a>
+                                                <a href="product-details.html"><i class="icon-eye"></i></a>
+                                                <a href="checkout.html"><i class="icon-loop"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="product__item__content">
+                                            <h4 class="product__item__title"><a href="product-details.html">Office Chair</a></h4>
+                                            <p class="product__item__price">
+                                                <span>$30.00</span>
+                                                <span class="product__item__price__old">$33.00</span>
+                                            </p>
+                                            <div class="aigence-ratings">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <a href="cart.html" class="aigence-btn-two">
+                                                <span>Add to Cart</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="product__item wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='300ms'>
+                                    <div class="product__item__inner">
+                                        <div class="product__item__image">
+                                            <img src="assets/images/products/product-1-4.png" alt="Round Chair">
+                                            <div class="product__item__btn-group">
+                                                <a href="cart.html"><i class="icon-heart"></i></a>
+                                                <a href="product-details.html"><i class="icon-eye"></i></a>
+                                                <a href="checkout.html"><i class="icon-loop"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="product__item__content">
+                                            <h4 class="product__item__title"><a href="product-details.html">Round Chair</a></h4>
+                                            <p class="product__item__price">
+                                                <span>$45.00</span>
+                                                <span class="product__item__price__old">$49.00</span>
+                                            </p>
+                                            <div class="aigence-ratings">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <a href="cart.html" class="aigence-btn-two">
+                                                <span>Add to Cart</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <div class="container">
+                <div class="row gutter-y-30">
+                    <div class="col-xl-4 col-lg-6 col-md-7">
+                        <div class="footer-widget footer-widget--about">
+                            <a href="index.html" class="footer-widget__logo">
+                                <img src="assets/images/logo-light.png" alt="Aigence HTML Template" width="150">
+                            </a>
+                            <p class="footer-widget__text">
+                                AI agency harnesses AI to improve business operations and deliver custom solutions.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-5 col-sm-6">
+                        <div class="footer-widget footer-widget--links">
+                            <h2 class="footer-widget__title">Links</h2>
+                            <ul class="list-unstyled footer-widget__links">
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="services.html">Our Services</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="assets/vendors/jquery/jquery-3.7.1.min.js"></script>
+    <script src="assets/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendors/bootstrap-select/bootstrap-select.min.js"></script>
+    <script src="assets/vendors/wow/wow.js"></script>
+    <script>
+        // Initialize WOW.js for animations
+        new WOW().init();
+    </script>
+</body>
+</html>
